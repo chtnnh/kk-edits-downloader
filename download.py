@@ -12,8 +12,11 @@ def download() -> int:
             links = f.readlines()
             print("Starting downloads")
             for url in links:
-                filename = gdown.download(url, folder, fuzzy=True)
-                print(f"Downloaded ${filename}")
+                try:
+                    filename = gdown.download(url, folder, fuzzy=True)
+                    print(f"Downloaded ${filename}")
+                except Exception:
+                    continue
         return 0
     except FileNotFoundError:
         print("links.txt not found")
