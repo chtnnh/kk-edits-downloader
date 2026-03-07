@@ -60,3 +60,4 @@ def write_links():
     with open("./links.txt", "w+") as f:
         final_links = list(map(lambda x: x[:-1] + "\n", drive_links))
         f.writelines(final_links)
+        print("Written links to links.txt")
