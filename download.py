@@ -1,4 +1,8 @@
+import sys
+
 import gdown
+
+folder = "downloads\\" if sys.platform == "win32" else "downloads/"
 
 
 def download() -> int:
@@ -8,7 +12,7 @@ def download() -> int:
             links = f.readlines()
             print("Starting downloads")
             for url in links:
-                filename = gdown.download(url, "downloads/", fuzzy=True)
+                filename = gdown.download(url, folder, fuzzy=True)
                 print(f"Downloaded ${filename}")
         return 0
     except FileNotFoundError:
